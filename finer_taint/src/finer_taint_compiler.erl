@@ -799,8 +799,7 @@ instrument_expression({map, Anno, MapToUpdate, Associations}, State) ->
     {PreValueInstruments, NewValues, []} = unzip_flatten(ValueInstruments),
     Associations1 = [
         {AssocType, AnnoAssoc, Key, Value}
-     || {{AssocType, AnnoAssoc, _OldKey, _OldValue}, {Key, Value}} <-
-            lists:zip(Associations, lists:zip(NewKeys, NewValues))
+     || {AssocType, AnnoAssoc, _OldKey, _OldValue} <:- Associations && Key <:- NewKeys && Value <:- NewValues
     ],
     Expr = {map, Anno, MapToUpdate1, Associations1},
     PreInstruments = PreKeyInstruments ++ PreValueInstruments ++ MapInstruments,
