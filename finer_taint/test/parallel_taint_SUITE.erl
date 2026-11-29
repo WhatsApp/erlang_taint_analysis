@@ -98,6 +98,9 @@ init_per_testcase(TestCase, Config) ->
     UpdatedConfig = wa_test_init:ensure_all_started(Config, taint_server),
     [{analysis_instr, FileName} | UpdatedConfig].
 
+-spec compile(Modules, Config) -> ct_suite:ct_config() when
+    Modules :: [module()],
+    Config :: ct_suite:ct_config().
 compile(Modules, Config) ->
     DataDir = proplists:get_value(data_dir, Config),
     CompileMod = fun(Mod) ->
