@@ -144,6 +144,9 @@ init_per_suite(Config) ->
 end_per_suite(_Config) ->
     ok.
 
+-spec compile(Modules, Config) -> ct_suite:ct_config() when
+    Modules :: [module()],
+    Config :: ct_suite:ct_config().
 compile(Modules, Config) ->
     DataDir = proplists:get_value(data_dir, Config),
     CompileMod = fun(Mod) ->
@@ -223,9 +226,13 @@ assert_instruction_stream_equal(Expected, Actual) ->
     end,
     ?assertEqual(Replace(Expected), Replace(Actual)).
 
+-spec get_instr_fixture_filename(Config, Func) -> string() when
+    Config :: ct_suite:ct_config(),
+    Func :: atom().
 get_instr_fixture_filename(Config, Func) ->
     DataDir = proplists:get_value(data_dir, Config),
-    filename:join(DataDir, io_lib:format("~p_analysis_instr", [Func])).
+    [_ | _] = Filename = filename:join(DataDir, io_lib:format("~p_analysis_instr", [Func])),
+    Filename.
 
 -spec run_lineage_analysis(Config, Func) -> taint_abstract_machine:leaks() when
     Config :: ct_suite:ct_config(),
