@@ -991,7 +991,7 @@ bit_pattern_take_value([{Size0, [integer]} | PatternTail], TaintValuesAtByte, Cu
     Size = Size0 div 8,
     {IntegerTaintValueBytes, OtherBytes} = lists:split(Size, TaintValuesAtByte),
     NewCurrentTaintValue =
-        case lists:usort(IntegerTaintValueBytes) of
+        case lists:uniq(IntegerTaintValueBytes) of
             [AllSameTaintValues] -> AllSameTaintValues
         end,
     bit_pattern_take_value(PatternTail, OtherBytes, [NewCurrentTaintValue | CurrentTaintValues]);
