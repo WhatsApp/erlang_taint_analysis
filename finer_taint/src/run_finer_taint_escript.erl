@@ -141,7 +141,7 @@ flamegraph(Paths) ->
     maps:fold(
         fun(Stack, Count, Acc) ->
             StringStack = [lists:flatten(io_lib:format("~p:~p/~p", [M, F, A])) || {M, F, A} <- lists:reverse(Stack)],
-            Stck = string:join(StringStack, ";"),
+            Stck = lists:flatten(lists:join(";", StringStack)),
             [Stck, " ", integer_to_list(Count), "\n" | Acc]
         end,
         [],

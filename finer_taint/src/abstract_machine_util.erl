@@ -257,7 +257,7 @@ annotations_impl([{message_pass, Loc} | Tail]) ->
 % Pretty print all the annotations.
 -spec annotations(annotation_set()) -> [string()].
 annotations(Map) when is_map(Map) ->
-    [string:join(annotations_impl(Annot), ";") || Annot := _ <- Map].
+    [lists:flatten(lists:join(";", annotations_impl(Annot))) || Annot := _ <- Map].
 
 % Filters out redundant message passes in a taint history For example
 % step1->step2->message_pass->step->message_pass->step3 would become
@@ -350,7 +350,7 @@ get_arg_lineage(Leaks, OutputFormat) ->
                                 ToF,
                                 ToA,
                                 ToArgN,
-                                string:join(annotations(maps:get(K, AnnotatedLineage)), "\n  ")
+                                lists:join("\n  ", annotations(maps:get(K, AnnotatedLineage)))
                             ]
                         )
                      || K = {{{FromM, FromF, FromA}, FromArgN}, {{ToM, ToF, ToA}, ToArgN}} := _ <- FoldedMessagesLineage
