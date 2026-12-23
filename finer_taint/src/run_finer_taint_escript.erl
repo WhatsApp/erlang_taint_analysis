@@ -201,7 +201,9 @@ flamegraph([_SomeInstruction | OtherInstructions], Stack, State) ->
 -spec add_one(integer()) -> integer().
 add_one(Value) -> Value + 1.
 
--spec extract_from_state_subcommand(taint_abstract_machine:leaks() | iodata(), [string()]) -> ok.
+-spec extract_from_state_subcommand(
+    taint_abstract_machine:leaks() | iodata() | [abstract_machine_util:lineage_path()], [string()]
+) -> ok.
 extract_from_state_subcommand(Leaks, ["-query-arg-lineage", Query | Tail]) ->
     [FromM, FromF, FromA, FromArgN, ToM, ToF, ToA, ToArgN] = split_query(Query),
     FromMFA = {list_to_atom(FromM), list_to_atom(FromF), list_to_integer(FromA)},

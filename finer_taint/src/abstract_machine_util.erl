@@ -36,6 +36,8 @@ Contains functions that analyze the output of taint_abstract_machine
     graphviz_leaks/2
 ]).
 
+-export_type([lineage_path/0]).
+
 -type nodes_ty() :: #{string() => sink | source | step}.
 -type edges_ty() :: [{string(), string()}].
 -type leak_evidence() :: #{
@@ -445,7 +447,7 @@ history_folder(ToMFA, ToArgN) ->
 % all the paths from FromMFA-ArgN to ToMFA-ArgN contained in the leaks().
 %
 % Useful for debugging why the analysis reported an edge between two arguments.
--spec query_arg_lineage(taint_abstract_machine:leaks(), {mfa(), integer(), mfa(), integer()}) -> list().
+-spec query_arg_lineage(taint_abstract_machine:leaks(), {mfa(), integer(), mfa(), integer()}) -> [lineage_path()].
 query_arg_lineage(Leaks, QueryLineage) ->
     query_arg_lineage_impl(Leaks, [], QueryLineage).
 
