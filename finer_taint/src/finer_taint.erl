@@ -58,7 +58,7 @@
 % SPAWN_FUNCTIONS are a map so we can use is_map_key in guards
 -define(SPAWN_FUNCTIONS, #{spawn => ok, spawn_link => ok, spawn_monitor => ok, spawn_opt => ok}).
 
--type try_block_id() :: {module(), non_neg_integer(), non_neg_integer()}.
+-type try_block_id() :: taint_types:try_block_id().
 
 %% =================== MARKER API  ============================
 %% These functions annotate source and sinks and are meant to be
