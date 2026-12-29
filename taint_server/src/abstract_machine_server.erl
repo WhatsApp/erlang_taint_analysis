@@ -51,7 +51,7 @@ write_instruction(Tid, Instruction) ->
 write_instruction_sync(Tid, Instruction) ->
     gen_server:call(tid_to_global_name(Tid), {write_instruction, Tid, Instruction}).
 
--spec start_link(WorkerIdx :: integer(), InstructionsFilePrefix :: string()) -> term().
+-spec start_link(WorkerIdx :: integer(), InstructionsFilePrefix :: string()) -> gen_server:start_ret().
 start_link(WorkerIdx, InstructionsFilePrefix) ->
     gen_server:start_link(tid_to_global_name(WorkerIdx), ?MODULE, [InstructionsFilePrefix], []).
 
