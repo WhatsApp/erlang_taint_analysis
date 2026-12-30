@@ -139,11 +139,11 @@ from_list_impl([], Map) ->
 from_list_impl([{Key, Value} | Tail], Map) ->
     from_list_impl(Tail, Map#{Key => Value}).
 
--spec with([K], #{term() => V}) -> #{K => V}.
+-spec with([K], #{K => V}) -> #{K => V}.
 with(Ks, Map) ->
     with_impl(Ks, Map, #{}).
 
--spec with_impl([K], #{term() => V}, #{K => V}) -> #{K => V}.
+-spec with_impl([K], #{K => V}, #{K => V}) -> #{K => V}.
 with_impl([], _Map, Acc) ->
     Acc;
 with_impl([Key | Tail], Map, Acc) ->
@@ -156,7 +156,7 @@ with_impl([Key | Tail], Map, Acc) ->
 size(Map) ->
     fold(fun(_, _, Cnt) -> Cnt + 1 end, 0, Map).
 
--spec remove(term(), #{K => V}) -> #{K => V}.
+-spec remove(K, #{K => V}) -> #{K => V}.
 remove(Key, Map) ->
     fold(
         fun(K, V, Acc) ->
@@ -258,7 +258,7 @@ foreach(Fun, Map) ->
     ok.
 
 -spec without(Ks, Map1) -> Map2 when
-    Ks :: [term()],
+    Ks :: [K],
     Map1 :: #{K => V},
     Map2 :: #{K => V}.
 
