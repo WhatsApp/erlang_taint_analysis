@@ -78,5 +78,5 @@ new_proclet(TaintGatherer) ->
 -spec stop_all_proclets() -> ok.
 stop_all_proclets() ->
     Children = supervisor:which_children(?MODULE),
-    [ok = abstract_machine_proclet:stop(Pid) || {_, Pid, _, _} <- Children, is_pid(Pid)],
+    [abstract_machine_proclet:stop(Pid) || {_, Pid, _, _} <- Children, is_pid(Pid)],
     ok.
