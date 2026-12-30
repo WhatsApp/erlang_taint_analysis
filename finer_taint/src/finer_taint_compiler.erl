@@ -271,7 +271,7 @@ rewrite([H | T], State, Acc) ->
 
 % Returns a hash of the passed Expr
 % Useful for creating unique identifiers somewhere in the abstract tree
--spec expr_hash(term()) -> string().
+-spec expr_hash(expr() | erl_parse:af_generator()) -> string().
 expr_hash(Expr) ->
     <<IntHash:256>> = crypto:hash(sha256, io_lib:format("~p", [Expr])),
     lists:sublist(integer_to_list(IntHash, 36), 8).
