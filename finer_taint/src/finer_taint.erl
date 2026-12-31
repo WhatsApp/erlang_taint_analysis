@@ -84,7 +84,7 @@ sink(_Sink) -> ok.
 %% write_instruction function.  The finer_taint_compiler should emit
 %% instructions with appropriate argument for CallbackModule
 
--spec actual_source(string(), atom(), term(), T) -> T.
+-spec actual_source(string(), atom(), string(), T) -> T.
 actual_source(Loc, CallbackModule, Tag, X) ->
     pop(Loc, CallbackModule),
     push(Loc, CallbackModule, {Tag, create_taint_value(Loc)}),
@@ -100,7 +100,7 @@ actual_sink(Loc, CallbackModule) ->
     CallbackModule:write_instruction({sink, {create_taint_value(Loc)}}),
     ok.
 
--spec push(string(), atom(), string() | {term(), string()}) -> ok.
+-spec push(string(), atom(), notaint | string() | {string(), string()}) -> ok.
 push(_Loc, CallbackModule, TaintValue) ->
     CallbackModule:write_instruction({push, {TaintValue}}),
     ok.
